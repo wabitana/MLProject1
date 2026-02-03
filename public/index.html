@@ -1,20 +1,151 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Agentic AI PDF Chat</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI PDF Voice Chat</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .section {
+      margin-bottom: 2rem;
+    }
+
+    /* Modern File Input */
+    input[type="file"] {
+      width: 100%;
+      padding: 0.5rem;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    input[type="file"]:hover {
+      border-color: var(--primary);
+    }
+
+    /* Text Input */
+    #question {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      box-sizing: border-box;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    #question:focus {
+      border-color: var(--primary);
+      ring: 2px solid var(--primary);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    button[onclick="ask()"] {
+      background: var(--primary);
+      color: white;
+    }
+
+    button[onclick="startVoice()"] {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Response Area */
+    #answer {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.95rem;
+      min-height: 50px;
+      border-left: 4px solid var(--primary);
+    }
+  </style>
 </head>
 <body>
 
-  <h2>Upload PDF</h2>
-  <input type="file" id="pdf" />
-  <button onclick="upload()">Upload</button>
+<div class="container">
+  <header style="text-align: center; margin-bottom: 2rem;">
+    <h1 style="margin: 0; color: var(--primary);">VoicePDF AI</h1>
+    <p style="color: #64748b; font-size: 0.9rem;">Upload a document and start talking</p>
+  </header>
 
-  <h2>Ask Question</h2>
-  <input id="question" placeholder="Ask something..." />
-  <button onclick="ask()">Ask</button>
+  <div class="section">
+    <h2>Upload PDF</h2>
+    <input type="file" id="pdf" />
+  </div>
 
-  <pre id="answer"></pre>
+  <div class="section">
+    <h2>Ask</h2>
+    <input id="question" placeholder="Ask about the PDF..." />
+    <div class="btn-group">
+      <button onclick="ask()">Ask Now</button>
+      <button onclick="startVoice()">🎤 Speak</button>
+    </div>
+  </div>
 
-  <script src="app.js"></script>
+  <pre id="answer">Your answer will appear here...</pre>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
+
+

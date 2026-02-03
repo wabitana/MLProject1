@@ -1,38 +1,40 @@
-async function upload() {
-  const file = document.getElementById("pdf").files[0];
-
-  if (!file) {
-    alert("Please select a PDF file first.");
-    return;
-  }
+async function ask() {
+  const question = document.getElementById("question").value;
+  const pdf = document.getElementById("pdf").files[0];
 
   const formData = new FormData();
-  formData.append("pdf", file);
+  formData.append("question", question);
+  if (pdf) formData.append("pdf", pdf);
 
-  await fetch("/upload", {
+  const res = await fetch("/ask", {
     method: "POST",
     body: formData
   });
 
-  alert("PDF uploaded successfully!");
+  const data = await res.json();
+  document.getElementById("answer").innerText = data.answer;
+
+  speak(data.answer);
 }
 
-async function ask() {
-  const question = document.getElementById("question").value;
+// 🎤 Voice input
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  if (!question) {
-    alert("Please enter a question.");
-    return;
-  }
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
 
-  const res = await fetch("/ask", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question })
-  });
+  recognition.onresult = (event) => {
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
+  };
 
-  const data = await res.json();
+  recognition.start();
+}
 
-  document.getElementById("answer").innerText =
-    data.answer || "No response from server.";
+// 🔊 Voice output
+function speak(text) {
+  const utterance = new SpeechSynthesisUtterance(text);
+  speechSynthesis.speak(utterance);
 }
